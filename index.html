@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Contrato e Procuração</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  line-height: 1.6;
+  background: #f4f4f9;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 800px;
+  margin: auto;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+label { display:block; margin-top:12px; font-weight:600; }
+input { width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; margin-top:4px; }
+button { margin-top:12px; padding:10px 14px; border:none; border-radius:8px; cursor:pointer; }
+.primary { background:#2563eb; color:white; }
+.secondary { background:#555; color:white; margin-left:6px; }
+pre { background:#111; color:#eee; padding:12px; border-radius:6px; white-space:pre-wrap; max-height:400px; overflow:auto; }
+h1,h2 { text-align:center; }
+hr { margin:20px 0; }
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Gerador de Contrato e Procuração</h1>
+<p>Preencha os campos abaixo e clique para gerar o documento.</p>
+
+<h2>Dados do Vendedor/Outorgante</h2>
+<label>Nome</label>
+<input id="vendedor_nome" placeholder="Ex: Paula Edneia Melo Da Silva">
+<label>RG</label>
+<input id="vendedor_rg" placeholder="Ex: 32044818IIRGDSSP">
+<label>CPF</label>
+<input id="vendedor_cpf" placeholder="Ex: 340.269.968-08">
+<label>Endereço</label>
+<input id="vendedor_endereco" placeholder="Rua, Número, Bairro, Cidade/UF, CEP">
+
+<hr>
+
+<h2>Dados do Veículo</h2>
+<label>Marca/Modelo</label>
+<input id="carro_marca" placeholder="Ex: Yamaha/Neo125">
+<label>Placa</label>
+<input id="carro_placa" placeholder="Ex: DRR-7B19">
+<label>Ano</label>
+<input id="carro_ano" placeholder="Ex: 2019/2020">
+<label>Renavam</label>
+<input id="carro_renavam" placeholder="Ex: 01224381227">
+<label>Cor</label>
+<input id="carro_cor" placeholder="Ex: Vermelha">
+<label>Chassi</label>
+<input id="carro_chassi" placeholder="Ex: 9C6SEB520L0012463">
+
+<hr>
+
+<h2>Informações adicionais</h2>
+<label>Preço do veículo (somente números)</label>
+<input id="preco" placeholder="Ex: 8500">
+<input id="por extenso" placeholder="OITO MIL E QUINHENTOS REAIS"> 
+<label>Cidade</label>
+<input id="cidade" placeholder="Ex: Ribeirão Preto">
+<label>Data</label>
+<input id="data" placeholder="Ex: 15 de Maio de 2025">
+
+<div>
+  <button class="primary" onclick="gerarContrato()">Visualizar Contrato</button>
+  <button class="secondary" onclick="baixarContrato()">Baixar Contrato </button>
+  <button class="primary" onclick="gerarProcuracao()">Visualizar Procuração</button>
+  <button class="secondary" onclick="baixarProcuracao()">Baixar Procuração </button>
+</div>
+
+<h2>Pré-visualização</h2>
+<pre id="preview">(Clique em algum botão acima para gerar o documento)</pre>
+</div>
+
+<script>
+const comprador = {
+  nome: "Fernando Cintra da Silva",
+  rg: "48015661-X SSP/SP",
+  cpf: "415.554.628-04",
+  endereco: "Av. Antônio e Helena Zerrener, 615, Vila Tibério, Ribeirão Preto/SP, CEP 14050-010"
+};
+
+function formatCurrencyBR(value){
+  const n = Number(value) || 0;
+  return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function gerarContrato(){
+  const vendedor_nome = document.getElementById('vendedor_nome').value;
+  const vendedor_rg = document.getElementById('vendedor_rg').value;
+  const vendedor_cpf = document.getElementById('vendedor_cpf').value;
+  const vendedor_endereco = document.getElementById('vendedor_endereco').value;
+
+  const carro_marca = document.getElementById('carro_marca').value;
+  const carro_placa = document.getElementById('carro_placa').value;
+  const carro_ano = document.getElementById('carro_ano').value;
+  const carro_renavam = document.getElementById('carro_renavam').value;
+  const carro_cor = document.getElementById('carro_cor').value;
+  const carro_chassi = document.getElementById('carro_chassi').value;
+
+  const preco = document.getElementById('preco').value;
+  const por_extenso = document.getElementById('por extenso').value;
+  const cidade = document.getElementById('cidade').value;
+  const data = document.getElementById('data').value;
+
+  const texto = `
+CONTRATO DE COMPRA E VENDA DE VEÍCULO
+
+VENDEDOR: ${vendedor_nome}, RG ${vendedor_rg}, CPF ${vendedor_cpf}, residente em ${vendedor_endereco}.
+
+COMPRADOR: ${comprador.nome}, RG ${comprador.rg}, CPF ${comprador.cpf}, residente em ${comprador.endereco}.
+
+Pelo presente instrumento, as partes têm entre si justo e contratado a venda de um veículo:
+
+MARCA: ${carro_marca}
+PLACA: ${carro_placa}
+ANO: ${carro_ano}
+RENAVAM: ${carro_renavam}
+COR: ${carro_cor}
+CHASSI: ${carro_chassi}
+
+Nos seguintes termos: 
+
+O veículo é de propriedade do VENDEDOR, que o comprova para o COMPRADOR mediante entrega do certificado expedido pela DETRAN, totalmente livre e desembaraçado de quaisquer ônus. 
+
+O preço total do veículo é de ${formatCurrencyBR(preco)}. 
+
+O COMPRADOR pagará o veículo nas seguintes condições: 
+
+3.1- ${formatCurrencyBR(preco)} ${por_extenso} mediante pagamento à vista, representado em dinheiro. 
+
+3.2- A quitação do presente negócio, quando efetivada por cheque, ocorrerá somente após a compensação do(s) mesmo(s). 
+
+As multas, impostos e taxas não quitadas e incidentes sobre o veiculo objeto do presente contrato, até a presente data, são de inteira e exclusiva responsabilidade do VENDEDOR, que assume o compromisso de pagar os respectivos montantes e apresentar seus comprovantes para o COMPRADOR no prazo de (cinco) dias, contados a partir da data daassinatura do presente contrato, sob pena de,não o fazendo, declarar-se em moratória perante a mesma sujeitando-se às ações cabíveis de cobrança e execução. 
+
+O VENDEDOR apresenta, para concretização do negócio, os documentos competentes, expedidos pelo DETRAN, assumindo a responsabilidade civil e criminal pela autenticidade dos respectivos documentos. O COMPRADOR declara ter recebido respectivo documento original, lido e de acordo, sem contudo declinar do direito de cobrança dos eventuais encargos mencionados na cláusula anterior. 
+
+Os contratantes assinam por si, seus herdeiros ou sucessores, em caráter irrevogável, o presente contrato, na presença das testemunhas abaixo indicadas, escolhendo o foro e a Comarca de Ribeirão Preto para dirimir quaisquer dúvidas, porventura suscitadas pelo presente documento . 
+
+
+${cidade}, ${data}
+
+VENDEDOR: ${vendedor_nome}
+COMPRADOR: ${comprador.nome}
+
+Testemunhas:
+Nome e RG:
+Nome e RG:
+  `;
+
+  document.getElementById('preview').textContent = texto;
+}
+
+function baixarContrato(){
+  const conteudo = document.getElementById('preview').textContent;
+  const blob = new Blob([conteudo], {type: "text/html;charset=utf-8"});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "contrato.docx";
+  a.click();
+}
+
+function gerarProcuracao(){
+  const vendedor_nome = document.getElementById('vendedor_nome').value;
+  const vendedor_rg = document.getElementById('vendedor_rg').value;
+  const vendedor_cpf = document.getElementById('vendedor_cpf').value;
+  const vendedor_endereco = document.getElementById('vendedor_endereco').value;
+
+  const carro_marca = document.getElementById('carro_marca').value;
+  const carro_placa = document.getElementById('carro_placa').value;
+  const carro_ano = document.getElementById('carro_ano').value;
+  const carro_renavam = document.getElementById('carro_renavam').value;
+  const carro_cor = document.getElementById('carro_cor').value;
+  const carro_chassi = document.getElementById('carro_chassi').value;
+
+  const cidade = document.getElementById('cidade').value;
+  const data = document.getElementById('data').value;
+
+  const texto = `
+PROCURAÇÃO
+
+OUTORGANTE: ${vendedor_nome}, RG ${vendedor_rg}, CPF ${vendedor_cpf}, residente em ${vendedor_endereco}.
+
+PROCURADOR: ${comprador.nome}, RG ${comprador.rg}, CPF ${comprador.cpf}, residente em ${comprador.endereco}.
+
+Dados do veículo:
+MARCA: ${carro_marca}
+PLACA: ${carro_placa}
+ANO: ${carro_ano}
+RENAVAM: ${carro_renavam}
+COR: ${carro_cor}
+CHASSI: ${carro_chassi}
+
+Podendo transferir este veículo para terceiros ou para seu próprio nome, dar recibo de quitação, assinar requerimentos e termos de transferência, requerer segunda via do CRV e CRVL, liberar o veículo em caso de apreensão, representar-me junto a repartições públicas, e substabelecer a presente. O instrumento possui caráter irretratável e irrevogável.
+
+${cidade}, ${data}
+
+OUTORGANTE: ${vendedor_nome}
+  `;
+
+  document.getElementById('preview').textContent = texto;
+}
+
+function baixarProcuracao(){
+  const conteudo = document.getElementById('preview').textContent;
+  const blob = new Blob([conteudo], {type: "text/html;charset=utf-8"});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "procuracao.docx";    
+  a.click();
+}
+</script>
+</body>
+</html>
